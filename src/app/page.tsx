@@ -1,6 +1,7 @@
 /* RSC (React Server Component): below function Home() entirely runs in the server*/
 /*navigation bar, logo with text, light grey background, cards, tailwind */
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -20,10 +21,10 @@ export default function Home() {
           </span>
         </div>
         <ul className="flex space-x-6 text-gray-700">
-          <li><a href="/" className="hover:text-black">Home</a></li>
-          <li><a href="/projects" className="hover:text-black">Projects</a></li>
-          <li><a href="/stack" className="hover:text-black">Tech Stack</a></li>
-          <li><a href="#contact" className="hover:text-black">Contact</a></li>
+          <li><Link href="/" className="hover:text-black">Home</Link></li>
+          <li><Link href="/projects" className="hover:text-black">Projects</Link></li>
+          <li><Link href="/stack" className="hover:text-black">Tech Stack</Link></li>
+          <li><Link href="#contact" className="hover:text-black">Contact</Link></li>
         </ul>
       </nav>
 
@@ -34,8 +35,8 @@ export default function Home() {
           Scalable automation across internal workflows and testing, designed to maximize productivity and minimize costs.
         </p>
         <div className="flex gap-3">
-          <a href="/projects" className="inline-block rounded-lg bg-black text-white px-5 py-3 hover:opacity-90 transition">View projects</a>
-          <a href="/stack" className="inline-block rounded-lg border border-black px-5 py-3 hover:bg-black hover:text-white transition">See Tech Stack</a>
+          <Link href="/projects" className="inline-block rounded-lg bg-black text-white px-5 py-3 hover:opacity-90 transition">View projects</Link>
+          <Link href="/stack" className="inline-block rounded-lg border border-black px-5 py-3 hover:bg-black hover:text-white transition">See Tech Stack</Link>
         </div>
       </section>
 
@@ -72,8 +73,8 @@ export default function Home() {
                 <li>Permanent failures → email notifications to monitoring team</li>
               </ul>
               <div className="mt-4 flex gap-3">
-                <a href="/projects" className="text-sm rounded-lg bg-black text-white px-4 py-2">See Projects</a>
-                <a href="/stack" className="text-sm rounded-lg border border-black px-4 py-2">See Tech Stack</a>
+                <Link href="/projects" className="text-sm rounded-lg bg-black text-white px-4 py-2">See Projects</Link>
+                <Link href="/stack" className="text-sm rounded-lg border border-black px-4 py-2">See Tech Stack</Link>
               </div>
             </div>
           </div>
@@ -230,9 +231,7 @@ function BarChart({ items }: { items: { name: string; pass: number; fail: number
   return (
     <div className="space-y-2">
       {items.map(i => {
-        const total = i.pass + i.fail;
-        const passPct = Math.round((i.pass / total) * 100);
-        const failPct = 100 - passPct;
+        const total = i.pass + i.fail || 1;
         return (
           <div key={i.name}>
             <div className="flex justify-between text-xs text-gray-600 mb-1">
@@ -240,14 +239,8 @@ function BarChart({ items }: { items: { name: string; pass: number; fail: number
               <span>{i.pass}/{total} passed</span>
             </div>
             <div className="h-3 w-full rounded bg-gray-100 border overflow-hidden flex">
-              <div
-                className="h-full bg-green-600"
-                style={{ width: `${(i.pass / max) * 100}%` }}
-              />
-              <div
-                className="h-full bg-red-500"
-                style={{ width: `${(i.fail / max) * 100}%` }}
-              />
+              <div className="h-full bg-green-600" style={{ width: `${(i.pass / max) * 100}%` }} />
+              <div className="h-full bg-red-500"   style={{ width: `${(i.fail / max) * 100}%` }} />
             </div>
           </div>
         );
@@ -255,6 +248,7 @@ function BarChart({ items }: { items: { name: string; pass: number; fail: number
     </div>
   );
 }
+
 
 function ProgressRow({ name, done, note }: { name: string; done: number; note?: string }) {
   return (

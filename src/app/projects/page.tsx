@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 type Project = {
   title: string;
@@ -52,7 +53,7 @@ export default function ProjectsPage() {
     <main className="min-h-screen bg-gray-300 p-8 font-sans">
       <div className="max-w-6xl mx-auto">
         <header className="flex items-center justify-between mb-8">
-          <a href="/" className="text-sm text-gray-700 hover:underline">← back to home</a>
+          <Link href="/" className="text-sm text-gray-700 hover:underline">← back to home</Link>
           <h1 className="text-3xl font-bold">Projects</h1>
           <div />
         </header>

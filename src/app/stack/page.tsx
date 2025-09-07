@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function StackPage() {
   const stack = [
     { group: "Orchestration", items: [
@@ -32,7 +34,7 @@ export default function StackPage() {
     <main className="min-h-screen bg-gray-300 p-8 font-sans">
       <div className="max-w-5xl mx-auto">
         <header className="flex items-center justify-between mb-8">
-          <a href="/" className="text-sm text-gray-700 hover:underline">← back to home</a>
+          <Link href="/" className="text-sm text-gray-700 hover:underline">← back to home</Link>
           <h1 className="text-3xl font-bold">tech stack</h1>
           <div />
         </header>
